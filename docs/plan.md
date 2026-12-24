@@ -31,7 +31,7 @@ Update this table in every phase PR.
 
 | Phase | Title | Status | PR |
 |---|---|---|---|
-| 0 | Foundation: one edit, end to end | In review | |
+| 0 | Foundation: one edit, end to end | In review | [#1](https://github.com/joinwright/joinwright-docker/pull/1) |
 | 1 | Reading Dockerfiles, and the shape of the operations | Not started | |
 | 2 | Editing instructions in a stage | Not started | |
 | 3 | Packages, copies and stages | Not started | |
