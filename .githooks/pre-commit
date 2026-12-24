@@ -1,0 +1,6 @@
+#!/bin/sh
+# Quick checks. The full check runs on push and in CI.
+set -e
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy

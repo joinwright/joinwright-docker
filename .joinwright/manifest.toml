@@ -1,0 +1,193 @@
+# What joinwright generated in this project, so it can update its own output and
+# protect your edits. Written by joinwright; commit it with your code.
+version = 1
+
+[[files]]
+path = ".claude/skills/fix-review/SKILL.md"
+hash = "sha256:062814661f48cead300807918ee304e2974440bf492570b4c1179214716f9b88"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = ".claude/skills/pr-review/SKILL.md"
+hash = "sha256:c27643365575859676ac4ea1edb9273b4499132ce69aafb6897a5226a0fbf535"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = ".githooks/commit-msg"
+hash = "sha256:73559a985453f1403196390096d885bf8eb39b3b001473d17d08d9801ddace59"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = ".githooks/pre-commit"
+hash = "sha256:28613b2efb27b6ddfac471a6ac1fe574ca0f7b79c61debcef102f284ac850449"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = ".githooks/pre-push"
+hash = "sha256:f5b26c742348ed9973baff4da0b1d52110c3896b23a1214f31aa1e49f08ed230"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = ".github/pull_request_template.md"
+hash = "sha256:bc47b06c400347ed7b3fac7d8d2f9f552b9ab1e17bdddd7b0903f5c0230365d6"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = ".github/workflows/ci.yml"
+hash = "sha256:593a009d90f829c3645f05e66da2382128ac8557d3fbb372694e4f9acea0df0c"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = ".github/workflows/release.yml"
+hash = "sha256:991a6c98e8aeaab3fb45d8a2f95ee611d05a1e251696ac28988b9a08e0c89661"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = ".joinwright/generators/adr.py"
+hash = "sha256:3770b88e7e2f756bafc8b5d62d8b15d0e7f5c08938a0b2246d00902f518c08a4"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = ".joinwright/generators/templates/adr.md.j2"
+hash = "sha256:ad36025adaba2516b6086a2275668ee1e232947c54c1ec6b287a1dd5c039937b"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = "RELEASING.md"
+hash = "sha256:7652315f5b7889079864aecd1cbd89d4f506af043b5628fbcf0098fd8e3e11cc"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = "docs/workflow.md"
+hash = "sha256:11183b8945990408736518dc1a08c7ce2bccf08295b0f3963c520af619b3a4c1"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = "scripts/check.sh"
+hash = "sha256:ba99efb950c7d512a2f0f664855b0cddd982ad0406e7c0c0832b0d779690cd76"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[files]]
+path = "scripts/update_showcase.py"
+hash = "sha256:0e5f9c85f11177c22e52bc19444329420b194bbcfe81cb0fec1d61e44572107d"
+runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
+
+[[edits]]
+path = ".gitignore"
+op = "ReplaceRegion"
+anchor = { kind = "Region", comment = "#", id = "project-kit" }
+code = """
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.env
+.DS_Store
+.reviews/
+"""
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "AddDependency"
+key = ["dependency-groups", "dev"]
+code = "\"mypy>=2.4.1\""
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "AddDependency"
+key = ["dependency-groups", "dev"]
+code = "\"pytest-cov>=7.1.0\""
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "AddDependency"
+key = ["dependency-groups", "dev"]
+code = "\"pytest>=9.2.0\""
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "AddDependency"
+key = ["dependency-groups", "dev"]
+code = "\"ruff>=0.17.6\""
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "coverage", "report", "fail_under"]
+code = "95"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "coverage", "report", "show_missing"]
+code = "true"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "coverage", "run", "branch"]
+code = "true"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "coverage", "run", "source_pkgs"]
+code = "[\"joinwright_docker\"]"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "mypy", "files"]
+code = "[\"src\", \"tests\"]"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "mypy", "strict"]
+code = "true"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "pytest", "ini_options", "addopts"]
+code = "[\"--strict-markers\", \"--strict-config\"]"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "pytest", "ini_options", "testpaths"]
+code = "[\"tests\"]"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "ruff", "extend-exclude"]
+code = "[\".joinwright\"]"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "ruff", "line-length"]
+code = "100"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }
+
+[[edits]]
+path = "pyproject.toml"
+op = "SetKey"
+key = ["tool", "ruff", "lint", "select"]
+code = "[\"E\", \"W\", \"F\", \"I\", \"B\", \"UP\", \"SIM\", \"RUF\"]"
+run = { generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }

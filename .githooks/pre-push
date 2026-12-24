@@ -1,0 +1,4 @@
+#!/bin/sh
+# The same checks as CI.
+set -e
+bash scripts/check.sh

@@ -1,0 +1,45 @@
+[project]
+name = "joinwright-docker"
+version = "0.1.0"
+description = "Dockerfile editing and Docker generators for joinwright."
+readme = "README.md"
+authors = [
+    { name = "croese", email = "croese@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "joinwright>=0.2.0",
+]
+
+[project.scripts]
+joinwright-docker = "joinwright_docker:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".joinwright"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+files = ["src", "tests"]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]
+
+[tool.coverage.run]
+branch = true
+source_pkgs = ["joinwright_docker"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+
+[dependency-groups]
+dev = ["mypy>=2.4.1", "pytest>=9.2.0", "ruff>=0.17.6", "pytest-cov>=7.1.0"]
