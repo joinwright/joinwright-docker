@@ -71,6 +71,7 @@ the backend declares `extensions = ("*",)` and checks the name itself (see *Late
 
 - `Dockerfile.dockerignore` is left alone. It matches `Dockerfile.*`, but it's an ignore file.
 - A variable that isn't set yet is added right after `FROM`, so every instruction in the stage sees it.
+  The maintainer agreed to this for the experiment. The Phase 1 brief records it for the final operations.
 - `SetEnv` also stops if the variable is an `ARG` in the stage, or if `FROM` is in a joinwright region.
 - **joinwright 0.2.0 never updates a package's own operation in place.** It compares all of a recorded
   edit's fields, the value included, and only tells its built-in operations to replace something. So a
@@ -87,6 +88,8 @@ that used it.
 
 **The brief settles**
 
+- **First, how an edit is updated in place.** Until that's settled, a new value always stops the run (see
+  Phase 0), and the shape of the operations depends on it.
 - **The parser:** our own, or an existing one such as a tree-sitter grammar. Try each on real
   Dockerfiles, and compare what it gets wrong, whether it keeps the exact text, and its upkeep.
 - **Saying where an edit goes:** how to name a stage (by name, by position, the last one), and what
@@ -95,7 +98,9 @@ that used it.
   to support instead of adding our own. With joinwright 0.2.0, only its own operations can be updated in
   place or overwritten (see Phase 0). In a quick trial, `SetKey("Dockerfile", ("ENV", "PORT"), "8080")`
   handled by our backend did both. The other way is a change in joinwright first.
-- **What counts as already there**, and what is a conflict, for each operation.
+- **What counts as already there**, and what is a conflict, for each operation. That includes a value
+  that's right but set too late: `SetEnv` accepts an `ENV` that comes after the `RUN` that uses it, and
+  that `RUN` doesn't see it.
 
 **Tasks**
 
