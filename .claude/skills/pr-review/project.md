@@ -33,4 +33,5 @@ The part of `/pr-review` that's about this project. Add to it whenever a review 
 
 <!-- One line per bug: what it was, and how to look for it next time. -->
 
-Nothing yet.
+- `ENV` lines that Docker refuses were read as valid (`ENV A=1 # c`, `ENV A`, `ENV A it's`). Compare what we
+  accept with `docker build` on `FROM scratch`, in both the `NAME=value` and `NAME value` forms.
