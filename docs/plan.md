@@ -31,7 +31,7 @@ Update this table in every phase PR.
 
 | Phase | Title | Status | PR |
 |---|---|---|---|
-| 0 | Foundation: one edit, end to end | Not started | |
+| 0 | Foundation: one edit, end to end | In review | [#1](https://github.com/joinwright/joinwright-docker/pull/1) |
 | 1 | Reading Dockerfiles, and the shape of the operations | Not started | |
 | 2 | Editing instructions in a stage | Not started | |
 | 3 | Packages, copies and stages | Not started | |
@@ -50,15 +50,15 @@ the backend declares `extensions = ("*",)` and checks the name itself (see *Late
 
 **Tasks**
 
-- [ ] Remove the starter's `main` and its `joinwright-docker` command: joinwright's CLI is the interface.
-- [ ] A backend, registered in the `joinwright.backends` entry point group, that accepts only its own
+- [x] Remove the starter's `main` and its `joinwright-docker` command: joinwright's CLI is the interface.
+- [x] A backend, registered in the `joinwright.backends` entry point group, that accepts only its own
   operations, and only on `Dockerfile` and `Dockerfile.*`.
-- [ ] An experimental operation that sets an `ENV` value. It handles one-stage files without
+- [x] An experimental operation that sets an `ENV` value. It handles one-stage files without
   continuations or heredocs, and stops with an error on anything else.
-- [ ] No `equivalent()` method: joinwright calls it without a path, so it would answer for files that
+- [x] No `equivalent()` method: joinwright calls it without a path, so it would answer for files that
   aren't Dockerfiles.
-- [ ] The showcase runs a small generator on a sample Dockerfile.
-- [ ] Add an MIT license, as joinwright has.
+- [x] The showcase runs a small generator on a sample Dockerfile.
+- [x] Add an MIT license, as joinwright has.
 
 **Done when**
 
@@ -66,6 +66,17 @@ the backend declares `extensions = ("*",)` and checks the name itself (see *Late
 - The showcase has a real diff of a Dockerfile, and a second run that changes nothing.
 - Changing the `ENV` line by hand and running a new version of the generator stops, and writes nothing.
 - An unrelated project with this package installed behaves as before, `joinwright status` included.
+
+**Where it differed**
+
+- `Dockerfile.dockerignore` is left alone. It matches `Dockerfile.*`, but it's an ignore file.
+- A variable that isn't set yet is added right after `FROM`, so every instruction in the stage sees it.
+  The maintainer agreed to this for the experiment. The Phase 1 brief records it for the final operations.
+- `SetEnv` also stops if the variable is an `ARG` in the stage, or if `FROM` is in a joinwright region.
+- **joinwright 0.2.0 never updates a package's own operation in place.** It compares all of a recorded
+  edit's fields, the value included, and only tells its built-in operations to replace something. So a
+  new value stops the run even if nobody changed the line, and `--overwrite` doesn't help. Phase 1 has to
+  settle this, since Phase 2 needs it.
 
 ## Phase 1: Reading Dockerfiles, and the shape of the operations
 
@@ -77,13 +88,19 @@ that used it.
 
 **The brief settles**
 
+- **First, how an edit is updated in place.** Until that's settled, a new value always stops the run (see
+  Phase 0), and the shape of the operations depends on it.
 - **The parser:** our own, or an existing one such as a tree-sitter grammar. Try each on real
   Dockerfiles, and compare what it gets wrong, whether it keeps the exact text, and its upkeep.
 - **Saying where an edit goes:** how to name a stage (by name, by position, the last one), and what
   happens when the stage has no name or there are two matches.
 - **The operations** for phases 2 and 3: names, fields and modules, and which joinwright operations
-  to support instead of adding our own.
-- **What counts as already there**, and what is a conflict, for each operation.
+  to support instead of adding our own. With joinwright 0.2.0, only its own operations can be updated in
+  place or overwritten (see Phase 0). In a quick trial, `SetKey("Dockerfile", ("ENV", "PORT"), "8080")`
+  handled by our backend did both. The other way is a change in joinwright first.
+- **What counts as already there**, and what is a conflict, for each operation. That includes a value
+  that's right but set too late: `SetEnv` accepts an `ENV` that comes after the `RUN` that uses it, and
+  that `RUN` doesn't see it.
 
 **Tasks**
 

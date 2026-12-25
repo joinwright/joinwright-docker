@@ -53,6 +53,11 @@ hash = "sha256:ad36025adaba2516b6086a2275668ee1e232947c54c1ec6b287a1dd5c039937b"
 runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]
 
 [[files]]
+path = "LICENSE"
+hash = "sha256:e14909596efb02f60d6706d6d2513daaa436551903ab8ae2850a871cc97ef766"
+runs = [{ generator = "license", options = { holder = "Christian Roese", year = 2026 } }]
+
+[[files]]
 path = "RELEASING.md"
 hash = "sha256:7652315f5b7889079864aecd1cbd89d4f506af043b5628fbcf0098fd8e3e11cc"
 runs = [{ generator = "project-kit", options = { ci_python = ["3.13", "3.14", "3.15"], description = "Dockerfile editing and Docker generators for joinwright.", hooks = true, name = "joinwright-docker", release = "pypi", showcase = true, stack = "python", strict = true } }]

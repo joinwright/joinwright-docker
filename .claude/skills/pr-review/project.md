@@ -25,6 +25,7 @@ The part of `/pr-review` that's about this project. Add to it whenever a review 
 - **Re-runs:** run twice, change an option, change the generator, edit the result by hand, delete it. Read
   `.joinwright/manifest.toml` after each.
 - **Real builds:** where Docker is available, build before and after, and compare the default stage.
+- **Error hints:** do what the hint says, run again, and check that it helped.
 - **Other files:** in a project with this package installed, edit a TOML file and a `.txt` file. The
   backend must stay out of both.
 

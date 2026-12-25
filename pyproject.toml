@@ -3,6 +3,8 @@ name = "joinwright-docker"
 version = "0.1.0"
 description = "Dockerfile editing and Docker generators for joinwright."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "croese", email = "croese@gmail.com" }
 ]
@@ -11,8 +13,8 @@ dependencies = [
     "joinwright>=0.2.0",
 ]
 
-[project.scripts]
-joinwright-docker = "joinwright_docker:main"
+[project.entry-points."joinwright.backends"]
+dockerfile = "joinwright_docker.backend:DockerfileBackend"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
