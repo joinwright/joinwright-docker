@@ -31,8 +31,8 @@ Update this table in every phase PR.
 
 | Phase | Title | Status | PR |
 |---|---|---|---|
-| 0 | Foundation: one edit, end to end | In review | [#1](https://github.com/joinwright/joinwright-docker/pull/1) |
-| 1 | Reading Dockerfiles, and the shape of the operations | Not started | |
+| 0 | Foundation: one edit, end to end | Done | [#1](https://github.com/joinwright/joinwright-docker/pull/1) |
+| 1 | Reading Dockerfiles, and the shape of the operations | In review (1/2) | [#2](https://github.com/joinwright/joinwright-docker/pull/2) (1/2) |
 | 2 | Editing instructions in a stage | Not started | |
 | 3 | Packages, copies and stages | Not started | |
 | 4 | A generator for a service | Not started | |
@@ -104,9 +104,10 @@ that used it.
 
 **Tasks**
 
-- [ ] (1/2) The brief, and mockups of a generator's code and the diffs it makes.
+- [x] (1/2) The [brief](proposals/phase-1-brief.md), and [mockups](proposals/phase-1-mockups.md) of a generator's
+  code and the diffs it makes.
 - [ ] (2/2) The parser: stages, instructions, comments, continuations, heredocs, and parser directives
-  (`# syntax=`, `# escape=`).
+  (`# syntax=`, `# escape=`). Its tests include `ENV MSG it's`, which Docker refuses and `SetEnv` accepts.
 - [ ] (2/2) Collect a set of real Dockerfiles for tests, with their sources and licenses noted.
 
 **Done when**
@@ -121,7 +122,10 @@ that used it.
 
 - [ ] Set `ENV`, `ARG` and `LABEL` values in a chosen stage, replacing Phase 0's experiment.
 - [ ] Add an instruction to a stage, before or after another one, or at the end.
-- [ ] Each operation defines `identity()`, so a newer generator updates its own edit in place.
+- [ ] A newer generator updates its own edit in place. For `SetKey`, the backend has to define `identity()`.
+  For our own operations, `identity()` alone isn't enough with joinwright 0.2.0: it matches a package's
+  records on every field, and never tells the operation to replace something. That fix is planned in joinwright after its
+  Phase 11. Define `identity()` for them, but don't work around the rest here.
 - [ ] Order matters: an `ARG` before the first `FROM` isn't the same as one inside a stage, and a value
   has to be set before it's used.
 
