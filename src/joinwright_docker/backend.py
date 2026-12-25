@@ -2,7 +2,6 @@
 
 import contextlib
 import re
-from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
@@ -81,7 +80,8 @@ class DockerfileBackend:
         except _TooComplexError as exc:
             raise UnsupportedOperationError(
                 f"{where}: {exc}, which SetEnv can't edit yet",
-                hint=f"Set {op.name} in {op.path} by hand.",
+                hint=f"Generators that use SetEnv can't change {op.path} while that line is like"
+                " this.",
             ) from exc
         if there:
             return source
@@ -145,7 +145,10 @@ def _read(source: str, path: str) -> list[_Instruction]:
             has_from = True
         elif not has_from and keyword != "ARG":
             raise ParseError(f"{path!r}, line {number}: {keyword} comes before the first FROM")
-        found.append(_Instruction(number, keyword, line[len(keyword) :].strip()))
+        item = _Instruction(number, keyword, line[len(keyword) :].strip())
+        if keyword == "ENV":
+            _env(item, path)  # Docker refuses the whole file if one is invalid
+        found.append(item)
     if not has_from:
         raise ParseError(f"{path!r} has no FROM instruction")
     return found
@@ -160,12 +163,12 @@ def _is_set(stage: list[_Instruction], op: SetEnv, where: str) -> bool:
     there = False
     for item in stage:
         if item.keyword == "ENV":
-            for name, value in _env(item):
+            for name, value in _env(item, op.path):
                 if name != op.name:
                     continue
                 if _literal(value) != op.value:
                     raise ConflictError(
-                        f"{where}: line {item.line} already sets {name} to {value}, not"
+                        f"{where}: line {item.line} already sets {name} to {value or '""'}, not"
                         f" {_quoted(op.value)}, and joinwright won't change it",
                         hint=f"Change line {item.line} of {op.path} by hand and run again.",
                     )
@@ -182,20 +185,33 @@ def _is_set(stage: list[_Instruction], op: SetEnv, where: str) -> bool:
     return there
 
 
-def _env(item: _Instruction) -> Iterator[tuple[str, str]]:
-    """The names and values an ``ENV`` sets, as they're written."""
-    first, *others = item.rest.split(maxsplit=1) or [""]
+def _env(item: _Instruction, path: str) -> list[tuple[str, str]]:
+    """The names and values an ``ENV`` sets, as they're written.
+
+    Raises:
+        ParseError: if Docker would refuse it.
+        _TooComplexError: if a name has quotes, escapes or variables.
+    """
+    where = f"{path!r}, line {item.line}: ENV"
+    if not item.rest:
+        raise ParseError(f"{where} has no variable")
+    first, *others = item.rest.split(maxsplit=1)
     if "=" not in first:  # the old form, ENV NAME the whole value
-        pairs = [(first, others[0] if others else "")]
+        if not others:
+            raise ParseError(f"{where} has {first!r} without a value")
+        pairs = [(first, others[0])]
     else:
         pairs = []
         for word in _words(item):
-            name, _, value = word.partition("=")
+            name, equals, value = word.partition("=")
+            if not equals:
+                raise ParseError(f"{where} has {word!r} without a '='")
+            if not name:
+                raise ParseError(f"{where} has {word!r} without a name")
             pairs.append((name, value))
-    for name, value in pairs:
-        if not name or any(char in name for char in "$\"'\\"):
-            raise _TooComplexError(f"line {item.line} has an ENV whose names aren't plain")
-        yield name, value
+    if any(char in name for name, _ in pairs for char in "$\"'\\"):
+        raise _TooComplexError(f"line {item.line} has an ENV whose names aren't plain")
+    return pairs
 
 
 def _words(item: _Instruction) -> list[str]:

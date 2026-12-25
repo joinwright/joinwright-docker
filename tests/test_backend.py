@@ -109,11 +109,16 @@ def test_finds_the_value_however_its_written(env: str) -> None:
         "ENV PORT=80\\80",
         "ENV PORT=8080\nENV PORT=80",
         "ENV PORT=",
-        "ENV PORT",
     ],
 )
 def test_another_value_is_a_conflict(env: str) -> None:
     with pytest.raises(ConflictError, match=r"line \d already sets PORT"):
+        set_port(f"FROM a\n{env}\n")
+
+
+@pytest.mark.parametrize("env", ["ENV PORT=", 'ENV PORT=""'])
+def test_a_conflict_shows_an_empty_value(env: str) -> None:
+    with pytest.raises(ConflictError, match='line 2 already sets PORT to "", not 8080, and'):
         set_port(f"FROM a\n{env}\n")
 
 
@@ -138,8 +143,12 @@ def test_a_build_argument_is_a_conflict() -> None:
 )
 def test_stops_at_what_it_cant_read(source: str, reason: str) -> None:
     BACKEND.validate(source, "Dockerfile")  # it isn't wrong
-    with pytest.raises(UnsupportedOperationError, match=reason):
+    with pytest.raises(UnsupportedOperationError, match=reason) as caught:
         set_port(source)
+    # Setting it by hand wouldn't help: the next run would stop here too.
+    assert caught.value.hint == (
+        "Generators that use SetEnv can't change Dockerfile while that line is like this."
+    )
 
 
 @pytest.mark.parametrize(
@@ -148,6 +157,11 @@ def test_stops_at_what_it_cant_read(source: str, reason: str) -> None:
         ("", "'Dockerfile' has no FROM"),
         ("ARG A\n", "'Dockerfile' has no FROM"),
         ("RUN a\nFROM b\n", "line 1: RUN comes before the first FROM"),
+        ("FROM a\nENV PORT=8080 # why\n", "line 2: ENV has '#' without a '='"),
+        ("FROM a\nENV A=1 B PORT=8080\n", "line 2: ENV has 'B' without a '='"),
+        ("FROM a\nENV PORT\n", "line 2: ENV has 'PORT' without a value"),
+        ("FROM a\nENV\n", "line 2: ENV has no variable"),
+        ("FROM a\nENV A=1 =2\n", "line 2: ENV has '=2' without a name"),
         ("FROM a\n<<<<<<< HEAD\n", "line 2: '<<<<<<<' isn't a Dockerfile instruction"),
     ],
 )
