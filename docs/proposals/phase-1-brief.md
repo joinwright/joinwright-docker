@@ -1,8 +1,8 @@
 # Phase 1: decisions brief
 
 What to settle before there's code. **Answered on 2026-12-26: the maintainer agreed with all seven
-recommendations**, and they're recorded in [`docs/decisions/`](../decisions/). Two smaller points that came up in the
-review are still proposals: [0008](../decisions/0008-leave-versions-out-of-addpackage.md) and
+recommendations**, and they're recorded in [`docs/decisions/`](../decisions/). Two smaller points came up in the
+review, and are agreed too: [0008](../decisions/0008-leave-versions-out-of-addpackage.md) and
 [0009](../decisions/0009-record-a-missing-stage-as-only.md). The [mockups](phase-1-mockups.md) show
 what a generator's author and a user would see.
 
@@ -83,7 +83,7 @@ running again and protecting hand edits work without it.
 
 **The misleading warning** says that the line is no longer generated, and to remove it if the new code replaces it.
 Whoever does that loses the line: the next run takes it as removed by hand. `AddPackage` would have the same
-problem with `tini=0.19` and then `tini=0.20`, so it takes a name without a version (proposed in decision 0008).
+problem with `tini=0.19` and then `tini=0.20`, so it takes a name without a version (decision 0008).
 
 **What we'd need from it**, to pass on to joinwright:
 
@@ -146,7 +146,7 @@ was unnamed, and no name was used twice, though Docker allows it.
 - **C. By name only.** The strictest, but more than half of the multi-stage files would need a change first.
 
 In the key, `LAST` and `GLOBAL` are `"@last"` and `"@global"`. Docker refuses `@` in a stage's name, so they can't clash.
-No `stage` is recorded as `"@only"` (proposed in decision 0009).
+No `stage` is recorded as `"@only"` (decision 0009).
 
 **Leaving out `stage` has two effects** that the docs should mention:
 

@@ -1,6 +1,6 @@
 # 0009: Record a missing stage as @only
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 - **Phase:** 1
 

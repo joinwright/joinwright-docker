@@ -1,6 +1,6 @@
 # 0008: Leave versions out of AddPackage
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 - **Phase:** 1
 
