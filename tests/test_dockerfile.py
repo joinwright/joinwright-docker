@@ -146,6 +146,31 @@ def test_knows_when_the_last_line_still_continues(source: str, continues: bool) 
     assert not any(other.continues for other in others)
 
 
+@pytest.mark.parametrize(
+    "line",
+    [
+        *("CMD [NaN]", 'CMD ["a", -Infinity]', "CMD [1e999]", "ONBUILD CMD [NaN]"),
+        *('CMD ["a", 1] b', 'HEALTHCHECK CMD ["a"]', "HEALTHCHECK CMD [a, 1]", "HEALTHCHECK NONE"),
+        'HEALTHCHECK CMD --x ["a", 1]',
+    ],
+)
+def test_a_list_docker_reads_as_a_shell_command_is_valid(line: str) -> None:
+    assert last(f"FROM a\n{line}\n").line == 2
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        *("ENV A=" + "${a:-" * 5000 + "}" * 5000, "RUN <<E " + "${a:-" * 5000 + "}" * 5000),
+        "CMD " + "[" * 200_000,
+    ],
+    ids=["ENV", "RUN", "CMD"],
+)
+def test_very_deep_nesting_is_an_error(args: str) -> None:
+    with pytest.raises(ParseError, match="line 2: this is nested too deeply to read"):
+        parse(f"FROM a\n{args}\n", "Dockerfile")
+
+
 def test_stages_and_global_arguments() -> None:
     result = read("ARG V=1\nFROM --platform=linux/amd64 a:$V AS Build\nARG V\nfrom Build\nRUN b\n")
     assert [item.args for item in result.global_args] == ["V=1"]
@@ -214,10 +239,16 @@ def test_what_an_instruction_sets(line: str, pairs: list[tuple[str, str | None]]
         ("# a\nARG A\n", "'Dockerfile' has no FROM instruction"),
         ("\n# a\nRUN a\nFROM b\n", "line 3: RUN comes before the first FROM"),
         ("FROM a\nRUN b \\\n  c\nRNU d\n", "line 4: 'RNU' isn't a Dockerfile instruction"),
-        ("FROM a\n\\\n", "line 2: '' isn't a Dockerfile instruction"),
+        ("FROM a\nrnu d\n", "line 2: 'rnu' isn't a Dockerfile instruction"),
+        ("FROM a\nßa b\n", "line 2: 'ßa' isn't a Dockerfile instruction"),
+        ("FROM a\n\\\n", "line 2: there's no instruction, only a '\\'"),
+        ("# escape=`\nFROM a\n`\n# b\n", "line 3: there's no instruction, only a '`'"),
         ("FROM a\nONBUILD FROM b\n", "line 2: ONBUILD can't have FROM"),
         ("FROM a\nRUN b\nRUN <<A <<B\nA\nb\n", "line 3: the heredoc B has no line that ends it"),
         ('FROM a\nCMD ["a", 1]\n', "line 2: CMD has a list with something that isn't a string"),
+        ('FROM a\nHEALTHCHECK CMD ["a", 1]\n', "line 2: HEALTHCHECK has a list with something"),
+        ("FROM a\nHEALTHCHECK --retries=1 cmd\t[1]\n", "line 2: HEALTHCHECK has a list with"),
+        ('FROM a\nONBUILD HEALTHCHECK CMD ["a", 1]\n', "line 2: HEALTHCHECK has a list with"),
         ("# escape=x\nFROM a\n", "line 1: escape has to be \\ or `, not 'x'"),
         ("# syntax=a\n# syntax=b\nFROM a\n", "line 2: there can be only one syntax directive"),
         ("FROM\n", "line 1: FROM has to be like 'FROM image' or 'FROM image AS name'"),
@@ -230,6 +261,8 @@ def test_what_an_instruction_sets(line: str, pairs: list[tuple[str, str | None]]
         ("FROM a\nENV A=${b:-c\n", "line 2: ENV A has a ${ without a }"),
         ("FROM a\nLABEL a\n", "line 2: LABEL has 'a' without a value"),
         ("FROM a\nONBUILD ENV A\n", "line 2: ENV has 'A' without a value"),
+        # Docker accepts this one, and stops when an image is built from this one.
+        ("FROM a\nONBUILD ENV A=it's\n", "line 2: ENV A has a ' without a second one"),
         ("FROM a\nARG =1\n", "line 2: ARG has '=1' without a name"),
         ("FROM a\nARG\n", "line 2: ARG has no name"),
     ],

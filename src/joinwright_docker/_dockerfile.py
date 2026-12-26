@@ -7,6 +7,7 @@ It isn't a linter. It refuses what would make an edit unsafe, and leaves the res
 """
 
 import json
+import math
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -24,7 +25,7 @@ _KEYWORDS = frozenset(
 )
 _NOT_IN_ONBUILD = frozenset({"FROM", "MAINTAINER", "ONBUILD"})
 _HEREDOCS = frozenset({"ADD", "COPY", "RUN"})
-_LISTS = frozenset({"ADD", "CMD", "COPY", "ENTRYPOINT", "RUN", "SHELL", "VOLUME"})
+_LISTS = frozenset({"ADD", "CMD", "COPY", "ENTRYPOINT", "HEALTHCHECK", "RUN", "SHELL", "VOLUME"})
 
 # What Go calls a space. Python's str.isspace() has four more characters.
 _SPACE = "\t\n\v\f\r \x85\xa0\u1680\u2028\u2029\u202f\u205f\u3000" + "".join(
@@ -175,18 +176,27 @@ class _Parser:
                 elif part.strip(_SPACE):  # Docker still allows empty lines here
                     part, more = continued.subn("", part)
                     text += part
-            yield self.instruction(text, start + 1, continues=bool(more))
+            try:
+                item = self.instruction(text, start + 1, continues=bool(more))
+            except RecursionError:
+                raise self.error(start + 1, "this is nested too deeply to read") from None
+            yield item
 
     def instruction(self, text: str, line: int, *, continues: bool) -> Instruction:
+        if not text.strip(_SPACE):
+            raise self.error(line, f"there's no instruction, only a '{self.escape}'")
         keyword, flags, args = self.split(text)
         inner, inner_args = keyword, args
         if keyword == "ONBUILD":
             inner, _, inner_args = self.split(args)
         if keyword not in _KEYWORDS:
-            raise self.error(line, f"{keyword!r} isn't a Dockerfile instruction")
+            written = _GAP.split(text.strip(_SPACE), maxsplit=1)[0]
+            raise self.error(line, f"{written!r} isn't a Dockerfile instruction")
         if keyword == "ONBUILD" and inner in _NOT_IN_ONBUILD:
             raise self.error(line, f"ONBUILD can't have {inner}")
 
+        if inner == "HEALTHCHECK":  # its list comes after another word, CMD
+            inner_args = "".join(re.split(f"[{_SPACE}]+", inner_args, maxsplit=1)[1:])
         items = _json_list(inner_args) if inner in _LISTS else None
         if items and not all(isinstance(item, str) for item in items):
             raise self.error(line, f"{inner} has a list with something that isn't a string")
@@ -305,10 +315,17 @@ def _json_list(text: str) -> list[object] | None:
     if not text.startswith("["):
         return None
     try:
-        found = json.loads(text)
+        found = json.loads(text, parse_int=_number, parse_float=_number, parse_constant=_number)
     except ValueError:
         return None  # Docker reads it as a shell command then
     return found if isinstance(found, list) else None
+
+
+def _number(text: str) -> float:
+    number = float(text)
+    if not math.isfinite(number):  # NaN and 1e999 aren't JSON for Docker
+        raise ValueError(text)
+    return number
 
 
 # What follows is the part of BuildKit's shell lexer that decides where a word ends.
