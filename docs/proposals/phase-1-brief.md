@@ -1,7 +1,9 @@
 # Phase 1: decisions brief
 
-What to settle before there's code. Each choice has a recommendation. Answer in plain words, such as
-"agree with all, but 5B", and the answers become decision records. The [mockups](phase-1-mockups.md) show
+What to settle before there's code. **Answered on 2026-12-26: the maintainer agreed with all seven
+recommendations**, and they're recorded in [`docs/decisions/`](../decisions/). Two smaller points that came up in the
+review are still proposals: [0008](../decisions/0008-leave-versions-out-of-addpackage.md) and
+[0009](../decisions/0009-record-a-missing-stage-as-only.md). The [mockups](phase-1-mockups.md) show
 what a generator's author and a user would see.
 
 | # | Question | Recommendation |
@@ -11,12 +13,14 @@ what a generator's author and a user would see.
 | 3 | How is a stage named? | By name, `LAST`, or nothing if there's only one. Never by number |
 | 4 | What if the stage is gone on a later run? | Stop, and list the stages |
 | 5 | What does `$` mean in a value? | A variable, as in a Dockerfile. `\$` is a dollar sign |
-| 6 | Where does a new value go, and what if it's set too late? | At the top of the stage. Stop if something uses it earlier |
+| 6 | Where does a new value go, and what if it's set too late? | At the top of the stage, but below the variables it refers to. Stop if something uses it earlier |
 | 7 | Which operations, and what are they called? | One module, `joinwright_docker.ops`: three functions and four classes |
 
 **How this was tested.** With throwaway prototypes, on joinwright 0.2.0 and on its `main` (`a575015`), and with
 Docker 29.10.2. "The real files" are 256 Dockerfiles from 61 public repositories. Many come from the same
-few projects, such as Docker's official images, so read the counts as a rough picture.
+few projects, such as Docker's official images, so read the counts as a rough picture. BuildKit's parser refuses one
+of the 256, a template, which leaves 255 for comparing parsers. Two more have an instruction that BuildKit refuses
+in a later step, which leaves 253 for counting stages and values.
 
 ## 1. Updating an edit in place
 
@@ -47,11 +51,13 @@ Two need another operation:
 - **A value that extends itself**, such as `ENV PATH=/app/bin:$PATH`. That adds to a value rather than setting
   it, and a stage can have several. As a key, it would conflict with the project's own `PATH` line, or
   replace it. In the real files, 266 of 1,030 `ENV` values refer to their own name, and `PATH` is the most
-  common. Use `AddInstruction` for these. `ENV VERSION=$VERSION` after `ARG VERSION` is fine, since it does set a
-  value.
+  common after `ENV X=$X`. Use `AddInstruction` for these. `ENV VERSION=$VERSION` below `ARG VERSION` is fine, since it does
+  set a value. Only the backend sees the file, so it makes the check, and not `set_env`: a value may refer to its own
+  name only if an `ARG` with that name is above it in the stage.
 - **An `ARG` without a default**, such as `ARG VERSION`. `SetKey` needs a value, and an empty one means
   something else: Docker gives `ARG VERSION` the global value, and `ARG VERSION=` an empty one. In the real
-  files, 417 of 729 `ARG` lines in a stage have no default. Use `AddInstruction` here too. There's no value to update.
+  files, 417 of 729 `ARG` lines in a stage have no default, going by the first name on each line. Use `AddInstruction`
+  here too.
 
 The others can be lived with:
 
@@ -70,10 +76,14 @@ running again and protecting hand edits work without it.
 | `ENV`, `ARG` with a default, `LABEL` (`SetKey`) | **No** | Updated in place |
 | `AddInstruction`: `CMD`, `ENTRYPOINT`, `HEALTHCHECK`, `STOPSIGNAL` | **Yes** | Stops. `--overwrite` doesn't help |
 | `AddInstruction`: `RUN`, `COPY`, `ENV PATH=…:$PATH` and others that can repeat | **Yes** | Adds the new line next to the old one, and warns about the old one |
-| `AddInstruction`: `ARG` without a default | **No** | There's no value to change |
-| `AddPackage` | **No** | Like joinwright's `AddDependency`: a package that's there stays, at any version |
+| `AddInstruction`: `ARG` without a default | **Yes** | Changes nothing, but another `before` or `after` gives a misleading warning |
+| `AddPackage` | **No**, if `package` has no version | Like joinwright's `AddDependency`: a package that's there stays, at any version |
 | `CopyFromStage` | **Yes** | Stops, if the destination is the same |
 | `AddStage` | **Yes** | Stops |
+
+**The misleading warning** says that the line is no longer generated, and to remove it if the new code replaces it.
+Whoever does that loses the line: the next run takes it as removed by hand. `AddPackage` would have the same
+problem with `tini=0.19` and then `tini=0.20`, so it takes a name without a version (proposed in decision 0008).
 
 **What we'd need from it**, to pass on to joinwright:
 
@@ -85,8 +95,10 @@ running again and protecting hand edits work without it.
    package's operations too.
 
 **What this means for the plan:** `SetKey` can be built in Phase 2 right away. The others can be built too, without
-updates. 0.1.0 (Phase 5) waits for the joinwright release with the fix, because the fields can't change
-after ours.
+updates. Two phases wait for the joinwright release with the fix:
+
+- **Phase 4**, since changing an option has to update the service, and `AddStage` stops on any change until then.
+- **0.1.0 (Phase 5)**, because the fields can't change after our release.
 
 ## 2. The parser
 
@@ -134,6 +146,13 @@ was unnamed, and no name was used twice, though Docker allows it.
 - **C. By name only.** The strictest, but more than half of the multi-stage files would need a change first.
 
 In the key, `LAST` and `GLOBAL` are `"@last"` and `"@global"`. Docker refuses `@` in a stage's name, so they can't clash.
+No `stage` is recorded as `"@only"` (proposed in decision 0009).
+
+**Leaving out `stage` has two effects** that the docs should mention:
+
+- If anything adds a second stage, another generator included, the generator stops from then on.
+- Giving the same stage another way, such as `LAST` instead of nothing, makes it a different edit. If the value stays the
+  same, joinwright gives the misleading warning from section 1. Its fix won't help, since the stage is part of the key.
 
 ## 4. When the stage is gone on a later run
 
@@ -157,8 +176,8 @@ value. The backend can't tell, since it only sees the file as it is now. The doc
 
 A third of the `ENV` values in the real files have a `$`, so refusing it, as `SetEnv` does, isn't an option for long.
 
-- **A. A variable, as in a Dockerfile (recommended).** `"$HOME/app"` is expanded by Docker, and `"\$5"` is a dollar sign.
-  Everything else is taken as it is: spaces, quotes, `#` and other backslashes are quoted or escaped for you.
+- **A. A variable, as in a Dockerfile (recommended).** `"$HOME/app"` is expanded by Docker, and `r"\$5"` is a dollar
+  sign. The `r` is Python's: without it, Python 3.13 warns about `\$`. Everything else is taken as it is: spaces, quotes, `#` and other backslashes are quoted or escaped for you.
 - **B. Always a dollar sign.** The simplest rule, but then no value can refer to another one.
 - **C. The value is Dockerfile text**, quotes included. The most freedom, and every author has to know Docker's
   quoting rules.
@@ -174,6 +193,20 @@ Two values are the same if Docker reads the same from them, so `PORT=8080`, `POR
 - `LABEL`: at the end of the stage. No instruction reads it, and there it doesn't undo Docker's build cache.
 - A global `ARG`: after the other global ones, or before the first `FROM`.
 - If an instruction above that place already uses the variable, stop.
+
+**If the value refers to other variables**, they have to be set above it. Otherwise Docker silently uses an empty
+value. For each one, the first of these that fits:
+
+1. It's set in the lines at the top, or in a stage this one is built from: nothing changes.
+2. One line further down in the stage sets it: the new line goes directly below that one. In the real files, 134 of
+   the 266 stages with an `ARG` have one below the lines at the top.
+3. Several lines further down set it: stop, and list them.
+4. It's only a global `ARG`, or one that BuildKit predefines, such as `TARGETARCH`: stop, and say that the stage needs an
+   `ARG` line for it.
+5. Nothing in the file sets it: it's taken to come from the base image, as `PATH` does. The file can't show whether it does.
+
+A value that's already in the file, or is updated in its line, isn't moved. If it refers to a variable that's only
+set further down, or to one from 4, stop. In the real files, this would stop at one label, whose variable is only a global `ARG`.
 
 This is the final form of what you agreed to for Phase 0: every instruction sees the value, at the cost of
 rebuilding the stage when it changes.
@@ -193,11 +226,11 @@ recorded.
 
 | Name | What it's for | Already there | Conflict |
 |---|---|---|---|
-| `set_env(path, name, value, stage=None)` | Returns a `SetKey` for `ENV` | The variable has that value | Another value; set twice with different values; set too late; an `ARG` with that name |
+| `set_env(path, name, value, stage=None)` | Returns a `SetKey` for `ENV` | The variable has that value | Another value; set twice with different values; set too late; an `ARG` with that name, unless the value refers to it; a value that extends itself |
 | `set_arg(path, name, default, stage=None)` | The same for `ARG` | The same default | Another default, or none |
 | `set_label(path, name, value, stage=None)` | The same for `LABEL` | The same value | Another value |
 | `AddInstruction(path, instruction, stage=None, before=None, after=None)` | One instruction, at the end or next to another | The same instruction in that stage, apart from spacing | Another `CMD`, `ENTRYPOINT`, `HEALTHCHECK` or `STOPSIGNAL` |
-| `AddPackage(path, package, manager, stage=None)` | A package in an `apt-get install` or `apk add` | The package, at any version | No such `RUN`, several, or one that can't be changed safely |
+| `AddPackage(path, package, manager, stage=None)` | A package, without a version, in an `apt-get install` or `apk add` | The package, at any version | No such `RUN`, several, or one that can't be changed safely |
 | `CopyFromStage(path, source, src, dest, stage=None)` | `COPY --from` another stage | The same copy | Another one to that `dest`; `source` missing, or not above |
 | `AddStage(path, name, base, instructions=())` | A stage, above the last one | That name and base, with these instructions in this order. Others may be in between | That name with another base or other instructions |
 

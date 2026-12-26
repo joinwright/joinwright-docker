@@ -140,8 +140,15 @@ Move line 9 above line 8 and run again.
 **A value that extends itself:**
 
 ```console
-Error: set_env 'Dockerfile': PATH refers to itself, so it adds to a value instead of setting one
-In the generator, use AddInstruction("Dockerfile", "ENV PATH=/app/bin:$PATH").
+Error: SetKey 'Dockerfile': PATH refers to itself, and no ARG PATH is above it, so it adds to a value instead of setting one
+In the generator, use AddInstruction("Dockerfile", "ENV PATH=/app/bin:$PATH", before=...), where before is the first instruction that needs it.
+```
+
+**A value that refers to a variable the stage doesn't have:**
+
+```console
+Error: SetKey 'Dockerfile': APP_VERSION refers to VERSION, which is only set before the first FROM (line 1), so it would be empty
+Add ARG VERSION to the stage, and run again.
 ```
 
 ## Adding instructions (Phase 2)

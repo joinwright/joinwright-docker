@@ -105,7 +105,7 @@ that used it.
 **Tasks**
 
 - [x] (1/2) The [brief](proposals/phase-1-brief.md), and [mockups](proposals/phase-1-mockups.md) of a generator's
-  code and the diffs it makes.
+  code and the diffs it makes. The answers are in [`decisions/`](decisions/).
 - [ ] (2/2) The parser: stages, instructions, comments, continuations, heredocs, and parser directives
   (`# syntax=`, `# escape=`). Its tests include `ENV MSG it's`, which Docker refuses and `SetEnv` accepts.
 - [ ] (2/2) Collect a set of real Dockerfiles for tests, with their sources and licenses noted.
@@ -127,7 +127,9 @@ that used it.
   records on every field, and never tells the operation to replace something. That fix is planned in joinwright after its
   Phase 11. Define `identity()` for them, but don't work around the rest here.
 - [ ] Order matters: an `ARG` before the first `FROM` isn't the same as one inside a stage, and a value
-  has to be set before it's used.
+  has to be set before it's used. That goes for the variables a value refers to as well: tests build
+  `ENV APP_VERSION=$VERSION` with `ARG VERSION` further down, and with only a global one.
+- [ ] A value that refers to its own name is refused, unless an `ARG` with that name is above it. Test both.
 
 **Done when**
 
@@ -154,6 +156,9 @@ that used it.
 `docker-service` adds a service to a project: a stage in the Dockerfile, and a service in the Compose file
 that builds it. The Compose file is edited with joinwright's YAML support.
 
+**Waits for joinwright's fix** for updating a package's own operations (see Phase 2). Until then, `AddStage` stops on any
+change, so changing an option can't update the service.
+
 **Tasks**
 
 - [ ] Agree on the command and its options with the maintainer first. The manifest records options too.
@@ -168,6 +173,8 @@ that builds it. The Compose file is edited with joinwright's YAML support.
 - Changing an option updates the service, and a hand edit to it stops the run.
 
 ## Phase 5: Hardening and 0.1.0
+
+**Also waits for joinwright's fix:** it may change our operations' fields, and those can't change after 0.1.0.
 
 **Tasks**
 
