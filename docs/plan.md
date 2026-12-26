@@ -32,7 +32,7 @@ Update this table in every phase PR.
 | Phase | Title | Status | PR |
 |---|---|---|---|
 | 0 | Foundation: one edit, end to end | Done | [#1](https://github.com/joinwright/joinwright-docker/pull/1) |
-| 1 | Reading Dockerfiles, and the shape of the operations | In review (1/2) | [#2](https://github.com/joinwright/joinwright-docker/pull/2) (1/2) |
+| 1 | Reading Dockerfiles, and the shape of the operations | In review (2/2) | [#2](https://github.com/joinwright/joinwright-docker/pull/2) (1/2), [#3](https://github.com/joinwright/joinwright-docker/pull/3) (2/2) |
 | 2 | Editing instructions in a stage | Not started | |
 | 3 | Packages, copies and stages | Not started | |
 | 4 | A generator for a service | Not started | |
@@ -106,15 +106,24 @@ that used it.
 
 - [x] (1/2) The [brief](proposals/phase-1-brief.md), and [mockups](proposals/phase-1-mockups.md) of a generator's
   code and the diffs it makes. The answers are in [`decisions/`](decisions/).
-- [ ] (2/2) The parser: stages, instructions, comments, continuations, heredocs, and parser directives
+- [x] (2/2) The parser: stages, instructions, comments, continuations, heredocs, and parser directives
   (`# syntax=`, `# escape=`). Its tests include `ENV MSG it's`, which Docker refuses and `SetEnv` accepts.
-- [ ] (2/2) Collect a set of real Dockerfiles for tests, with their sources and licenses noted.
+- [x] (2/2) Collect a set of real Dockerfiles for tests, with their sources and licenses noted.
 
 **Done when**
 
 - The decisions are recorded, and the maintainer has agreed to them.
 - Every collected Dockerfile is read and written back byte for byte.
 - A file that can't be read gives an error with the line number.
+
+**Where it differed**
+
+- The backend uses the parser already, so `joinwright` now refuses an invalid Dockerfile that `SetEnv` accepted.
+  `SetEnv` itself has the same limits as before, until Phase 2 replaces it.
+- A file without `FROM` gives an error without a line number, since there's no line to name.
+- The parser leaves some mistakes to Docker, such as an unknown flag or a `COPY` without a destination. They don't
+  change where an edit goes.
+- The collected set also has BuildKit's own test files. Real files rarely have a backtick as the escape character or `\r\n`.
 
 ## Phase 2: Editing instructions in a stage
 
