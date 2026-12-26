@@ -100,7 +100,7 @@ def _only_stage(dockerfile: Dockerfile) -> Stage:
     for item in (*dockerfile.global_args, *stage.instructions):
         if item.heredocs:
             raise _TooComplexError(f"line {item.line} starts a heredoc")
-        if item.end_line > item.line:
+        if item.end_line > item.line or item.continues:
             raise _TooComplexError(f"line {item.line} continues on the next line")
         if item.keyword == "ENV" and item.flags:
             raise _TooComplexError(f"line {item.line} has an ENV with {item.flags[0]}")

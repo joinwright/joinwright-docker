@@ -125,6 +125,27 @@ def test_finds_where_instructions_end(source: str, expected: list[list[object]])
     assert shape(read(source))[1:] == expected
 
 
+@pytest.mark.parametrize(
+    ("source", "continues"),
+    [
+        ("FROM a \\", True),
+        ("FROM a \\\n", True),
+        ("FROM a\nRUN b \\\n", True),
+        ("FROM a\nRUN b \\\n  c \\ \r\n", True),
+        ("FROM a\nRUN b \\\n# c\n\n", True),
+        ("# escape=`\nFROM a\nRUN b `", True),
+        ("FROM a\nRUN b \\\n  c\n", False),
+        ("FROM a\nRUN b \\\\\n", False),
+        ("# escape=`\nFROM a\nRUN b \\\n", False),
+        ("FROM a\nRUN b <<E\n\\\nE\n", False),
+    ],
+)
+def test_knows_when_the_last_line_still_continues(source: str, continues: bool) -> None:
+    *others, item = every_instruction(read(source))
+    assert item.continues == continues
+    assert not any(other.continues for other in others)
+
+
 def test_stages_and_global_arguments() -> None:
     result = read("ARG V=1\nFROM --platform=linux/amd64 a:$V AS Build\nARG V\nfrom Build\nRUN b\n")
     assert [item.args for item in result.global_args] == ["V=1"]

@@ -133,6 +133,10 @@ def test_a_build_argument_is_a_conflict() -> None:
         ("FROM a\nFROM b\n", "line 2 starts a second stage"),
         ("FROM a\nRUN b \\\n  c\n", "line 2 continues"),
         ("FROM a\nRUN b \\  \n  c\n", "line 2 continues"),
+        # The last line of the file: a line added after it would be part of the instruction.
+        ("FROM a \\", "line 1 continues"),
+        ("FROM a \\\n", "line 1 continues"),
+        ("FROM a\nRUN b \\\n", "line 2 continues"),
         ("FROM a\nRUN <<EOF\nENV PORT=1\nEOF\n", "line 2 starts a heredoc"),
         ("FROM a\nCOPY <<-'E' /x\nhi\nE\n", "line 2 starts a heredoc"),
         ("# syntax=x\n# Escape = `\nFROM a\nRUN b `\n c\n", "line 2 changes the escape"),

@@ -59,6 +59,9 @@ class Instruction:
     #: What an ``ENV``, ``LABEL`` or ``ARG`` sets, as written. An ``ARG`` may have no value.
     #: Empty for ``--unset``.
     pairs: tuple[tuple[str, str | None], ...] = ()
+    #: Whether the file ends while it still continues, as with ``RUN a \\`` on the last line. A line
+    #: added after it would become part of it.
+    continues: bool = False
 
 
 @dataclass(frozen=True)
@@ -172,9 +175,9 @@ class _Parser:
                 elif part.strip(_SPACE):  # Docker still allows empty lines here
                     part, more = continued.subn("", part)
                     text += part
-            yield self.instruction(text, start + 1)
+            yield self.instruction(text, start + 1, continues=bool(more))
 
-    def instruction(self, text: str, line: int) -> Instruction:
+    def instruction(self, text: str, line: int, *, continues: bool) -> Instruction:
         keyword, flags, args = self.split(text)
         inner, inner_args = keyword, args
         if keyword == "ONBUILD":
@@ -191,7 +194,14 @@ class _Parser:
         if inner in _HEREDOCS and items is None and "<<" in text:
             heredocs = tuple(self.heredocs(text, line))
         return Instruction(
-            keyword, flags, args, line, self.next, heredocs, self.pairs(keyword, flags, args, line)
+            keyword,
+            flags,
+            args,
+            line,
+            self.next,
+            heredocs,
+            self.pairs(keyword, flags, args, line),
+            continues,
         )
 
     def split(self, text: str) -> tuple[str, tuple[str, ...], str]:
