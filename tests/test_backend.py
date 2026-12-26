@@ -133,12 +133,12 @@ def test_a_build_argument_is_a_conflict() -> None:
         ("FROM a\nFROM b\n", "line 2 starts a second stage"),
         ("FROM a\nRUN b \\\n  c\n", "line 2 continues"),
         ("FROM a\nRUN b \\  \n  c\n", "line 2 continues"),
-        ("FROM a\nRUN <<EOF\nENV PORT=1\nEOF\n", "line 2 may start a heredoc"),
-        ("FROM a\nCOPY <<-'E' /x\nhi\nE\n", "line 2 may start a heredoc"),
+        ("FROM a\nRUN <<EOF\nENV PORT=1\nEOF\n", "line 2 starts a heredoc"),
+        ("FROM a\nCOPY <<-'E' /x\nhi\nE\n", "line 2 starts a heredoc"),
         ("# syntax=x\n# Escape = `\nFROM a\nRUN b `\n c\n", "line 2 changes the escape"),
         ("# BEGIN joinwright:x\nFROM a\n# END joinwright:x\n", "line 2 has FROM in a joinwright"),
         ("FROM a\nENV $X=1\n", "line 2 has an ENV whose names"),
-        ("FROM a\nENV A='1\n", "line 2 has quotes"),
+        ("FROM a\nENV --unset PORT\n", "line 2 has an ENV with --unset"),
     ],
 )
 def test_stops_at_what_it_cant_read(source: str, reason: str) -> None:
@@ -162,6 +162,8 @@ def test_stops_at_what_it_cant_read(source: str, reason: str) -> None:
         ("FROM a\nENV PORT\n", "line 2: ENV has 'PORT' without a value"),
         ("FROM a\nENV\n", "line 2: ENV has no variable"),
         ("FROM a\nENV A=1 =2\n", "line 2: ENV has '=2' without a name"),
+        ("FROM a\nENV MSG it's\n", "line 2: ENV MSG has a ' without a second one"),
+        ("FROM a\nENV A='1\n", "line 2: ENV A has a ' without a second one"),
         ("FROM a\n<<<<<<< HEAD\n", "line 2: '<<<<<<<' isn't a Dockerfile instruction"),
     ],
 )
