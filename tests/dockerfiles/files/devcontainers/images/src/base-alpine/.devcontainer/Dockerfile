@@ -1,0 +1,2 @@
+ARG VARIANT=3.24
+FROM alpine:${VARIANT}

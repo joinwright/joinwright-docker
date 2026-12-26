@@ -1,0 +1,2 @@
+# Test files are compared byte for byte, so Git may not change their line endings.
+tests/dockerfiles/files/** -text linguist-vendored
