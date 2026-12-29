@@ -62,7 +62,9 @@ def test_reads_collected_files_as_buildkit_does(name: str) -> None:
 
 
 def test_the_collected_files_have_a_source_and_a_license() -> None:
-    listed = {f"{source['repo']}/{path}" for source in SOURCES for path in source["files"]}
+    names = [f"{source['repo']}/{path}" for source in SOURCES for path in source["files"]]
+    listed = set(names)
+    assert len(names) == len(listed)  # two commits of one file would overwrite each other
     notices = {f"{source['repo']}/{path}" for source in SOURCES for path in source["notices"]}
     files = COLLECTED / "files"
     on_disk = {path.relative_to(files).as_posix() for path in files.rglob("*") if path.is_file()}

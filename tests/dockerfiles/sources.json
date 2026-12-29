@@ -340,7 +340,6 @@
   "license": "Apache-2.0",
   "notices": [],
   "files": [
-   "frontend/dockerfile/parser/testfiles/continueIndent/Dockerfile",
    "hack/dockerfiles/lint.Dockerfile"
   ]
  },
