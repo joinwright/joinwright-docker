@@ -10,11 +10,12 @@ import json
 import math
 import re
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from pathlib import PurePosixPath
 
 from joinwright.errors import ParseError
 
-__all__ = ["Dockerfile", "Heredoc", "Instruction", "Stage", "parse"]
+__all__ = ["Dockerfile", "Heredoc", "Instruction", "Span", "Stage", "is_dockerfile", "parse"]
 
 _KEYWORDS = frozenset(
     {
@@ -48,6 +49,16 @@ class Heredoc:
 
 
 @dataclass(frozen=True)
+class Span:
+    """Where a value is in the file. Lines are counted from 1, and columns from 0."""
+
+    line: int
+    start: int
+    end_line: int
+    end: int  # after its last character
+
+
+@dataclass(frozen=True)
 class Instruction:
     """One instruction. Lines are counted from 1, and ``end_line`` is part of it."""
 
@@ -60,6 +71,8 @@ class Instruction:
     #: What an ``ENV``, ``LABEL`` or ``ARG`` sets, as written. An ``ARG`` may have no value.
     #: Empty for ``--unset``.
     pairs: tuple[tuple[str, str | None], ...] = ()
+    #: Where the value of each pair is. Without one, it's empty, right after the name.
+    spans: tuple[Span, ...] = ()
     #: Whether the file ends while it still continues, as with ``RUN a \\`` on the last line. A line
     #: added after it would become part of it.
     continues: bool = False
@@ -87,6 +100,15 @@ class Dockerfile:
 
     def __str__(self) -> str:
         return "".join(self.lines)
+
+
+def is_dockerfile(path: str) -> bool:
+    """Whether a file is named ``Dockerfile`` or ``Dockerfile.*``."""
+    name = PurePosixPath(path).name
+    # Dockerfile.dockerignore is what Docker ignores when it builds that Dockerfile.
+    return name == "Dockerfile" or (
+        name.startswith("Dockerfile.") and not name.endswith(".dockerignore")
+    )
 
 
 def parse(source: str, path: str) -> Dockerfile:
@@ -167,6 +189,8 @@ class _Parser:
                 continue
             if not text:
                 continue
+            raw = self.lines[start].rstrip("\r\n")
+            pieces = [(0, start + 1, len(raw) - len(text))]  # what text is made of, for spans
             text, more = continued.subn("", text)
             while more and self.next < len(self.lines):
                 part = self.text(self.next)
@@ -174,13 +198,14 @@ class _Parser:
                 if part.lstrip(_SPACE).startswith("#"):
                     self.comments.append(self.next)
                 elif part.strip(_SPACE):  # Docker still allows empty lines here
+                    pieces.append((len(text), self.next, 0))
                     part, more = continued.subn("", part)
                     text += part
             try:
                 item = self.instruction(text, start + 1, continues=bool(more))
             except RecursionError:
                 raise self.error(start + 1, "this is nested too deeply to read") from None
-            yield item
+            yield replace(item, spans=_spans(item, len(text.rstrip(_SPACE)), pieces))
 
     def instruction(self, text: str, line: int, *, continues: bool) -> Instruction:
         if not text.strip(_SPACE):
@@ -211,7 +236,7 @@ class _Parser:
             self.next,
             heredocs,
             self.pairs(keyword, flags, args, line),
-            continues,
+            continues=continues,
         )
 
     def split(self, text: str) -> tuple[str, tuple[str, ...], str]:
@@ -306,6 +331,29 @@ class _Parser:
                 " letters, digits, '-', '_' and '.'",
             )
         return Stage(name, base, tuple(items))
+
+
+def _spans(item: Instruction, end: int, pieces: list[tuple[int, int, int]]) -> tuple[Span, ...]:
+    """Where the values of ``item`` are, which is at ``end`` without the spaces after it."""
+
+    def place(offset: int) -> tuple[int, int]:  # of the character at offset
+        first, line, column = next(piece for piece in reversed(pieces) if piece[0] <= offset)
+        return line, column + offset - first
+
+    start = end - len(item.args)  # of the arguments
+    done = 0  # how much of them has been looked at
+    spans = []
+    for name, value in item.pairs:
+        rest = item.args[done:]
+        done += len(rest) - len(rest.lstrip(_SPACE))
+        written = name if value is None else f"{name}={value}"
+        # In the old form, without a "=", the value is all the rest.
+        done = done + len(written) if item.args.startswith(written, done) else len(item.args)
+        # It starts after the character before it, since an empty value has none of its own.
+        line, before = place(start + done - len(value or "") - 1)
+        end_line, last = place(start + done - 1)
+        spans.append(Span(line, before + 1, end_line, last + 1))
+    return tuple(spans)
 
 
 _NOUNS = {"ARG": "name", "ENV": "variable", "LABEL": "label"}

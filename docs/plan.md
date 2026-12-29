@@ -32,8 +32,8 @@ Update this table in every phase PR.
 | Phase | Title | Status | PR |
 |---|---|---|---|
 | 0 | Foundation: one edit, end to end | Done | [#1](https://github.com/joinwright/joinwright-docker/pull/1) |
-| 1 | Reading Dockerfiles, and the shape of the operations | In review (2/2) | [#2](https://github.com/joinwright/joinwright-docker/pull/2) (1/2), [#3](https://github.com/joinwright/joinwright-docker/pull/3) (2/2) |
-| 2 | Editing instructions in a stage | Not started | |
+| 1 | Reading Dockerfiles, and the shape of the operations | Done | [#2](https://github.com/joinwright/joinwright-docker/pull/2) (1/2), [#3](https://github.com/joinwright/joinwright-docker/pull/3) (2/2) |
+| 2 | Editing instructions in a stage | In review (1/3) | [#4](https://github.com/joinwright/joinwright-docker/pull/4) (1/3) |
 | 3 | Packages, copies and stages | Not started | |
 | 4 | A generator for a service | Not started | |
 | 5 | Hardening and 0.1.0 | Not started | |
@@ -127,18 +127,27 @@ that used it.
 
 ## Phase 2: Editing instructions in a stage
 
+In three PRs, since it's too much for one: setting values, variables and order, and adding instructions.
+
+joinwright 0.3.0 updates a package's own operations in place, if the backend has `identity()` and `replace()`
+([its ADR-0038](https://github.com/joinwright/joinwright/blob/main/docs/decisions/0038-updating-a-packages-operations-in-place.md)).
+`joinwright prune` uses the backend's `remove()`. So this package needs 0.3.0.
+
 **Tasks**
 
-- [ ] Set `ENV`, `ARG` and `LABEL` values in a chosen stage, replacing Phase 0's experiment.
-- [ ] Add an instruction to a stage, before or after another one, or at the end.
-- [ ] A newer generator updates its own edit in place. For `SetKey`, the backend has to define `identity()`.
-  For our own operations, `identity()` alone isn't enough with joinwright 0.2.0: it matches a package's
-  records on every field, and never tells the operation to replace something. That fix is planned in joinwright after its
-  Phase 11. Define `identity()` for them, but don't work around the rest here.
-- [ ] Order matters: an `ARG` before the first `FROM` isn't the same as one inside a stage, and a value
+- [x] (1/3) Require `joinwright>=0.3.0`.
+- [x] (1/3) Set `ENV`, `ARG` and `LABEL` values in a chosen stage, replacing Phase 0's experiment. A value with a `$` is
+  refused until 2/3.
+- [x] (1/3) A newer generator updates its own values in place, a hand edit stops the run, and `prune` removes a value. That
+  takes `identity()` and `remove()`. joinwright updates a `SetKey` through `apply()`, so `replace()` comes with 3/3.
+- [ ] (2/3) Order matters: an `ARG` before the first `FROM` isn't the same as one inside a stage, and a value
   has to be set before it's used. That goes for the variables a value refers to as well: tests build
   `ENV APP_VERSION=$VERSION` with `ARG VERSION` further down, and with only a global one.
-- [ ] A value that refers to its own name is refused, unless an `ARG` with that name is above it. Test both.
+- [ ] (2/3) A value that refers to its own name is refused, unless an `ARG` with that name is above it. Test both.
+- [ ] (2/3) `prune` leaves a variable that the file still uses, with the backend's `still_uses()`.
+- [ ] (3/3) Add an instruction to a stage, before or after another one, or at the end, with `identity()`, `replace()` and
+  `remove()`. Those that can repeat, such as `RUN`, have no name to go by: work out whether `same_thing()` fits
+  them better, and record the choice.
 
 **Done when**
 
@@ -165,9 +174,6 @@ that used it.
 `docker-service` adds a service to a project: a stage in the Dockerfile, and a service in the Compose file
 that builds it. The Compose file is edited with joinwright's YAML support.
 
-**Waits for joinwright's fix** for updating a package's own operations (see Phase 2). Until then, `AddStage` stops on any
-change, so changing an option can't update the service.
-
 **Tasks**
 
 - [ ] Agree on the command and its options with the maintainer first. The manifest records options too.
@@ -183,7 +189,7 @@ change, so changing an option can't update the service.
 
 ## Phase 5: Hardening and 0.1.0
 
-**Also waits for joinwright's fix:** it may change our operations' fields, and those can't change after 0.1.0.
+Our operations' fields can't change after 0.1.0, since the manifest records them.
 
 **Tasks**
 
@@ -202,7 +208,5 @@ Ideas worth keeping that aren't part of a phase yet.
 
 - **Match backends by filename.** It's on joinwright's roadmap. Once released, drop the `"*"` workaround,
   and add `equivalent()`.
-- **`joinwright prune`** for Dockerfile edits, with the backend's optional `remove()`, once a joinwright
-  release has it.
 - More package managers, such as `dnf`.
 - A generator that takes over an existing hand-written stage.
