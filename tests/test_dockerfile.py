@@ -1,5 +1,6 @@
 """Reading Dockerfiles, compared with how BuildKit reads them."""
 
+import dataclasses
 import json
 import re
 from pathlib import Path
@@ -232,6 +233,20 @@ def test_flags_come_before_the_rest(line: str, flags: tuple[str, ...], args: str
 )  # fmt: skip
 def test_what_an_instruction_sets(line: str, pairs: list[tuple[str, str | None]]) -> None:
     assert list(last(f"FROM a\n{line}\n").pairs) == pairs
+
+
+@pytest.mark.parametrize(
+    ("source", "spans"),
+    [
+        ("FROM a\nENV A=1  B='x y' C=\n", [(2, 6, 2, 7), (2, 11, 2, 16), (2, 19, 2, 19)]),
+        ("FROM a\n  env  A  b c \n", [(2, 10, 2, 13)]),
+        ("FROM a\nARG A B=1\n", [(2, 5, 2, 5), (2, 8, 2, 9)]),
+        ("FROM a\nENV A=1 \\\n# c\n  B=2\\\n3\n", [(2, 6, 2, 7), (4, 4, 5, 1)]),
+        ("FROM a\nRUN A=1\n", []),
+    ],
+)
+def test_where_the_values_are(source: str, spans: list[tuple[int, int, int, int]]) -> None:
+    assert [dataclasses.astuple(span) for span in last(source).spans] == spans
 
 
 @pytest.mark.parametrize(
