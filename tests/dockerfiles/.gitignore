@@ -1,0 +1,2 @@
+# The collected paths can have names that the project ignores, such as build/.
+!files/**

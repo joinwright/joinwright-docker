@@ -8,6 +8,9 @@ The part of `/pr-review` that's about this project. Add to it whenever a review 
 - Try it: there's no command of its own. In a scratch project, put a generator in
   `.joinwright/generators/` and run it with this checkout's `.venv/bin/joinwright run <generator>`.
 
+- Compare how we read a file with BuildKit: `tests/dockerfiles/buildkit-answers` is a Go program that takes paths on
+  stdin. Try it on random files too, and look for ones that both accept but read differently.
+
 ## What would be worst to get wrong
 
 - Changing lines the edit didn't need: comments, continuations, heredocs, spacing.
@@ -37,3 +40,5 @@ The part of `/pr-review` that's about this project. Add to it whenever a review 
   accept with `docker build` on `FROM scratch`, in both the `NAME=value` and `NAME value` forms.
 - A new `ENV` was placed above the `ARG` its value refers to, so it was empty. For every value with a `$`, build
   the result and print the variable.
+- A new line was placed after a file's last line that ended in `\`, so it became part of that instruction. Try every
+  edit on files whose last line ends in `\`.

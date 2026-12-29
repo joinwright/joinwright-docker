@@ -1,0 +1,503 @@
+[
+ {
+  "repo": "GoogleCloudPlatform/microservices-demo",
+  "commit": "097f332bca595d1fa12c1550cf993467bbf5dab3",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "src/adservice/Dockerfile"
+  ]
+ },
+ {
+  "repo": "GoogleContainerTools/skaffold",
+  "commit": "49887556a799369da5721cb7e2149de6a7f1cfb3",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "integration/testdata/build/targets/Dockerfile"
+  ]
+ },
+ {
+  "repo": "apache/airflow",
+  "commit": "4a434354050810491d9014388cf74ee037adbbc3",
+  "license": "Apache-2.0",
+  "notices": [
+   "NOTICE"
+  ],
+  "files": [
+   "docker-stack-docs/docker-examples/extending/add-airflow-configuration/Dockerfile"
+  ]
+ },
+ {
+  "repo": "apache/spark",
+  "commit": "62458a8a7ef4c21eb6a176ffecd63312669e55d5",
+  "license": "Apache-2.0",
+  "notices": [
+   "NOTICE"
+  ],
+  "files": [
+   "binder/Dockerfile"
+  ]
+ },
+ {
+  "repo": "apache/superset",
+  "commit": "599fc10db87917cc96cc2bcda6f0d3da0727a217",
+  "license": "Apache-2.0",
+  "notices": [
+   "NOTICE"
+  ],
+  "files": [
+   ".devcontainer/Dockerfile"
+  ]
+ },
+ {
+  "repo": "appwrite/appwrite",
+  "commit": "526821c90ff37b68aae2f2b35e30d7b49bdbc34f",
+  "license": "BSD-3-Clause",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "apps/task-schedule-alerts/Dockerfile"
+  ]
+ },
+ {
+  "repo": "argoproj/argo-cd",
+  "commit": "cd019193688fccd7c50254f5bf85006ddc199dd2",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "Dockerfile.dev"
+  ]
+ },
+ {
+  "repo": "astral-sh/ruff",
+  "commit": "4372a5d3a0ed18e093119c4a67662abadf736b6a",
+  "license": "MIT",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "Dockerfile"
+  ]
+ },
+ {
+  "repo": "astral-sh/uv",
+  "commit": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "Dockerfile"
+  ]
+ },
+ {
+  "repo": "astral-sh/uv-docker-example",
+  "commit": "593da3bb16d207d5d08038e53c0d0d6f615512d5",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "Dockerfile"
+  ]
+ },
+ {
+  "repo": "caddyserver/caddy-docker",
+  "commit": "366249a1b454ae9a22a58e864e47e8fbc19a9586",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "2.11/windows-builder/ltsc2022/Dockerfile",
+   "2.11/windows/ltsc2022/Dockerfile"
+  ]
+ },
+ {
+  "repo": "cookiecutter/cookiecutter-django",
+  "commit": "c05a9863250ee5bb3e332816bc6d0d610baed320",
+  "license": "BSD-3-Clause",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "{{cookiecutter.project_slug}}/compose/local/django/Dockerfile"
+  ]
+ },
+ {
+  "repo": "denoland/deno_docker",
+  "commit": "9c9ea8e02a1c1caf8d0072e761a8d93f52eda3e2",
+  "license": "MIT",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "example/Dockerfile"
+  ]
+ },
+ {
+  "repo": "devcontainers/images",
+  "commit": "dd1c9cbbc29a4331bd79e3cc25a161bee2c99867",
+  "license": "MIT",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "src/base-alpine/.devcontainer/Dockerfile",
+   "src/dotnet/.devcontainer/Dockerfile"
+  ]
+ },
+ {
+  "repo": "discourse/discourse_docker",
+  "commit": "5c4749e27c6ad64e848a115085ffa3810e9ca62e",
+  "license": "MIT",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "image/discourse_dev/Dockerfile"
+  ]
+ },
+ {
+  "repo": "docker-library/golang",
+  "commit": "a7395c6849d5c2c1f2debcab49afee90fdaad822",
+  "license": "BSD-3-Clause",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "1.26/windows/nanoserver-ltsc2025/Dockerfile"
+  ]
+ },
+ {
+  "repo": "docker-library/python",
+  "commit": "89e9db243d3a124a6948af087471e49f91535589",
+  "license": "MIT",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "3.14/windows/windowsservercore-ltsc2022/Dockerfile"
+  ]
+ },
+ {
+  "repo": "docker-library/ruby",
+  "commit": "075aa4ddf2c01d9844d667c5877c5d437b504486",
+  "license": "BSD-2-Clause",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "3.3/slim-trixie/Dockerfile",
+   "3.4/bookworm/Dockerfile"
+  ]
+ },
+ {
+  "repo": "docker/awesome-compose",
+  "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+  "license": "CC0-1.0",
+  "notices": [],
+  "files": [
+   "nginx-golang/backend/Dockerfile",
+   "react-express-mysql/backend/Dockerfile"
+  ]
+ },
+ {
+  "repo": "docker/buildx",
+  "commit": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "vendor/github.com/creack/pty/Dockerfile.golang"
+  ]
+ },
+ {
+  "repo": "docker/compose",
+  "commit": "051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c",
+  "license": "Apache-2.0",
+  "notices": [
+   "NOTICE"
+  ],
+  "files": [
+   "internal/e2e/fixtures/build-test/nginx-build2/Dockerfile"
+  ]
+ },
+ {
+  "repo": "docker/docs",
+  "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "content/manuals/engine/security/https/Dockerfile"
+  ]
+ },
+ {
+  "repo": "dotnet/dotnet-docker",
+  "commit": "d4c70236128d29454150b7c1c32e3abab3f128a7",
+  "license": "MIT",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "documentation/scripts/Dockerfile.distroless-wrapper"
+  ]
+ },
+ {
+  "repo": "fastapi/full-stack-fastapi-template",
+  "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+  "license": "MIT",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "backend/Dockerfile"
+  ]
+ },
+ {
+  "repo": "gohugoio/hugo",
+  "commit": "6db7f67a95e7fe431df9c2b83e88aa4befdd832e",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "Dockerfile"
+  ]
+ },
+ {
+  "repo": "home-assistant/core",
+  "commit": "30c66dda02a144c0c6223883d744ddaaa9aeebbe",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "Dockerfile"
+  ]
+ },
+ {
+  "repo": "huggingface/transformers",
+  "commit": "f49b28caecaa62d8ada68f639d06aad8b2aea7b6",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "docker/transformers-gpu/Dockerfile"
+  ]
+ },
+ {
+  "repo": "istio/istio",
+  "commit": "126dc3f6c101b12ab9abf9c2111a4cdfadcd83dc",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "cni/deployments/kubernetes/Dockerfile.install-cni"
+  ]
+ },
+ {
+  "repo": "jupyter/docker-stacks",
+  "commit": "b9ddbd74e6e453086a67dc913c4f6d82cc1da0d7",
+  "license": "BSD-3-Clause",
+  "notices": [
+   "LICENSE.md"
+  ],
+  "files": [
+   "images/datascience-notebook/Dockerfile"
+  ]
+ },
+ {
+  "repo": "kubernetes/ingress-nginx",
+  "commit": "dbb11b92ddb77bee9c35e462479129354c84f939",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "images/custom-error-pages/rootfs/Dockerfile"
+  ]
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "commit": "83ac48fc3a61a6e5a05246f1b1f73147d353c33c",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "build/pause/Dockerfile"
+  ]
+ },
+ {
+  "repo": "kubernetes/minikube",
+  "commit": "b7ddee2ef2e85c4c354f89d006cc04ee59476fd8",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "deploy/addons/auto-pause/Dockerfile"
+  ]
+ },
+ {
+  "repo": "microsoft/vscode-dev-containers",
+  "commit": "06b27a9a1d39dba6a7a8cca108cfb806c5c6e0d1",
+  "license": "MIT",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   ".devcontainer/Dockerfile"
+  ]
+ },
+ {
+  "repo": "moby/buildkit",
+  "commit": "7cbc3e4490e7c2af6ec2d98ed549790687fa11fa",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "hack/dockerfiles/lint.Dockerfile"
+  ]
+ },
+ {
+  "repo": "moby/moby",
+  "commit": "507bc98d1dc6ef606410a1059e929f41c7b1d8d4",
+  "license": "Apache-2.0",
+  "notices": [
+   "NOTICE"
+  ],
+  "files": [
+   "contrib/busybox/Dockerfile"
+  ]
+ },
+ {
+  "repo": "nginx/docker-nginx",
+  "commit": "0f97ccfcfb9b2c1947583e741d33ee2535953ffa",
+  "license": "BSD-2-Clause",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "mainline/alpine-otel/Dockerfile"
+  ]
+ },
+ {
+  "repo": "nodejs/docker-node",
+  "commit": "bfa129e664ab93596babf2896975b562c64f682e",
+  "license": "MIT",
+  "notices": [
+   "LICENSE"
+  ],
+  "files": [
+   "26/alpine3.24/Dockerfile"
+  ]
+ },
+ {
+  "repo": "open-telemetry/opentelemetry-demo",
+  "commit": "312df1f4dd3e8e32800bf1be195d85057e0daf20",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "src/accounting/Dockerfile"
+  ]
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "commit": "e35825187246efe0da4728c9b1819c4392affcdc",
+  "license": "Apache-2.0",
+  "notices": [
+   "NOTICE"
+  ],
+  "files": [
+   "Dockerfile"
+  ]
+ },
+ {
+  "repo": "rust-lang/docker-rust",
+  "commit": "44c173e3455c571805b0ff2ef7da485f921f24b4",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "nightly/alpine/3.22/Dockerfile"
+  ]
+ },
+ {
+  "repo": "rust-lang/rust",
+  "commit": "d35aa810853fd34f288ca1356a569bbc0b742961",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "library/compiler-builtins/ci/docker/aarch64-unknown-linux-gnu/Dockerfile"
+  ]
+ },
+ {
+  "repo": "supabase/supabase",
+  "commit": "98246072d25f51d0f61ce7e229fab00fab4fb0c0",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "apps/studio/Dockerfile"
+  ]
+ },
+ {
+  "repo": "tensorflow/tensorflow",
+  "commit": "d318130fd97d14d2c36ce2f67a6a13c9ade46169",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "tensorflow/tools/ci_build/Dockerfile.cpu"
+  ]
+ },
+ {
+  "repo": "traefik/traefik",
+  "commit": "b66bd2d9997f3e101644213552880acd6442bf78",
+  "license": "MIT",
+  "notices": [
+   "LICENSE.md"
+  ],
+  "files": [
+   "Dockerfile"
+  ]
+ },
+ {
+  "repo": "vercel/next.js",
+  "commit": "bc742d672dece384d5b9dbbc00121f3c2b7b26e9",
+  "license": "MIT",
+  "notices": [
+   "license.md"
+  ],
+  "files": [
+   "examples/with-docker-compose/next-app/dev.Dockerfile"
+  ]
+ },
+ {
+  "repo": "moby/buildkit",
+  "commit": "44bd8481ac316b532d5514834d7796cfcd1f4ec6",
+  "license": "Apache-2.0",
+  "notices": [],
+  "files": [
+   "frontend/dockerfile/parser/testfiles-negative/empty_dockerfile/Dockerfile",
+   "frontend/dockerfile/parser/testfiles-negative/env_no_value/Dockerfile",
+   "frontend/dockerfile/parser/testfiles-negative/only_comments/Dockerfile",
+   "frontend/dockerfile/parser/testfiles-negative/shykes-nested-json/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/ADD-COPY-with-JSON/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/args/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/brimstone-consuldock/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/brimstone-docker-consul/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/continue-at-eof/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/continueIndent/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/cpuguy83-nagios/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/docker/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/env/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/escape-after-comment/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/escape-nonewline/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/escape-with-syntax/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/escape/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/escapes/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/flags/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/health/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/influxdb/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/jeztah-invalid-json-json-inside-string-double/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/jeztah-invalid-json-json-inside-string/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/jeztah-invalid-json-single-quotes/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/jeztah-invalid-json-unterminated-bracket/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/jeztah-invalid-json-unterminated-string/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/json/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/kartar-entrypoint-oddities/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/lk4d4-the-edge-case-generator/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/mail/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/multiple-volumes/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/mumble/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/nginx/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/tf2/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/trailing-backslash/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/unset/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/weechat/Dockerfile",
+   "frontend/dockerfile/parser/testfiles/znc/Dockerfile"
+  ]
+ }
+]
