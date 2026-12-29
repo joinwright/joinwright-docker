@@ -208,7 +208,7 @@ wheels = [
 
 [[package]]
 name = "joinwright"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -216,9 +216,9 @@ dependencies = [
     { name = "libcst" },
     { name = "tomlkit" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9b/f2/a23f3a4c1936a06e501ed85ca21632cf720b8d0b33ccaee6b90d6645d5ae/joinwright-0.2.0.tar.gz", hash = "sha256:83cf74f7bd115e65180ef7b8694288d94d50693b039066cd871fa2c57b32a819", size = 436297, upload-time = "2026-12-24T15:30:09.117Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4d/46/e3cd769c93cdd8363e42426488875c81a3bf43e0b715c0ec43de74fdd27a/joinwright-0.3.0.tar.gz", hash = "sha256:e6ef00c54669fc942b93b819f5418329b308d5477789a3bbbbbb6fce3f6b512e", size = 618694, upload-time = "2026-12-29T21:32:32.743Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c0/94/0e9bbecf42435076f338d674fc1aea8c5c87680b76ff00d37921bc884475/joinwright-0.2.0-py3-none-any.whl", hash = "sha256:368f4d41eb08128dd448058c24f5d6de8d330893cd10e405e4647e812a48bad2", size = 184273, upload-time = "2026-12-24T15:30:07.868Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/11/a9666059311d81eb2e0572fd1a7c08df1e841495b582ed2515e115cc9363/joinwright-0.3.0-py3-none-any.whl", hash = "sha256:8b1b9cecc183ce242678510794ad0b8280080758f9d5c91d75a9f20a8dd9ffaa", size = 264872, upload-time = "2026-12-29T21:32:31.315Z" },
 ]
 
 [[package]]
@@ -238,7 +238,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "joinwright", specifier = ">=0.2.0" }]
+requires-dist = [{ name = "joinwright", specifier = ">=0.3.0" }]
 
 [package.metadata.requires-dev]
 dev = [
